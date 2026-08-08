@@ -1,10 +1,10 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
-
 # Exercises Offline
 
 Aplicación offline-first para registrar entrenamientos, crear rutinas y consultar el catálogo de ejercicios. Los datos se guardan localmente en IndexedDB y no requiere claves externas.
+
+## Dataset y medios
+
+El catálogo inicial y sus medios locales provienen de [`hasaneyldrm/exercises-dataset`](https://github.com/hasaneyldrm/exercises-dataset). Las imágenes y GIFs se incluyen en `public/exercises/` para que el catálogo funcione sin conexión. Se utilizan conforme a la licencia de uso libre para fines no comerciales indicada por el dataset; cualquier distribución comercial requiere revisar y respetar sus condiciones.
 
 ## Desarrollo local
 
