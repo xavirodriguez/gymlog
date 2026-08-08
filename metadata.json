@@ -1,0 +1,6 @@
+{
+  "name": "Exercises Offline - Gym Log & Routines",
+  "description": "Offline-first fitness workout logger, exercise library, routine planner, and progression tracker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
