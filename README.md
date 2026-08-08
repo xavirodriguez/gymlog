@@ -2,19 +2,21 @@
 <img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
 </div>
 
-# Run and deploy your AI Studio app
+# Exercises Offline
 
-This contains everything you need to run your app locally.
+Aplicación offline-first para registrar entrenamientos, crear rutinas y consultar el catálogo de ejercicios. Los datos se guardan localmente en IndexedDB y no requiere claves externas.
 
-View your app in AI Studio: https://ai.studio/apps/b34ab2d1-3d31-43d1-89f0-e54e8506806f
+## Desarrollo local
 
-## Run Locally
+```bash
+pnpm install
+pnpm dev
+```
 
-**Prerequisites:**  Node.js
+## Verificación
 
+```bash
+pnpm lint
+pnpm build
+```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`

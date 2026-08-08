@@ -4,6 +4,7 @@
 
 export type MuscleGroup =
   | 'Chest'
+  | 'Upper Chest'
   | 'Back'
   | 'Shoulders'
   | 'Biceps'
