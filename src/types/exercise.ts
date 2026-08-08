@@ -2,42 +2,9 @@
  * Domain model for Exercises
  */
 
-export type MuscleGroup =
-  | 'Chest'
-  | 'Upper Chest'
-  | 'Back'
-  | 'Shoulders'
-  | 'Biceps'
-  | 'Triceps'
-  | 'Quadriceps'
-  | 'Hamstrings'
-  | 'Glutes'
-  | 'Calves'
-  | 'Abs'
-  | 'Forearms'
-  | 'Traps'
-  | 'Lats'
-  | 'Lower Back';
-
-export type EquipmentType =
-  | 'Barbell'
-  | 'Dumbbell'
-  | 'Cable'
-  | 'Machine'
-  | 'Bodyweight'
-  | 'EZ Bar'
-  | 'Kettlebell'
-  | 'Smith Machine'
-  | 'Bands'
-  | 'Other';
-
-export type ExerciseCategory =
-  | 'Hypertrophy'
-  | 'Strength'
-  | 'Cardio'
-  | 'Calisthenics'
-  | 'Olympic Weightlifting'
-  | 'Mobility';
+export type MuscleGroup = string;
+export type EquipmentType = string;
+export type ExerciseCategory = string;
 
 export interface Exercise {
   id: string;
@@ -54,6 +21,7 @@ export interface Exercise {
   target: string;
   image?: string;
   gifUrl?: string;
+  attribution?: string;
   isCustom?: boolean;
   createdAt?: string;
 }

@@ -64,6 +64,15 @@ export const ExerciseDetailScreen: React.FC<ExerciseDetailScreenProps> = ({
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="md:col-span-2 space-y-4">
           <div>
+            <div className="mb-5 overflow-hidden rounded-2xl border border-white/10 bg-black/30">
+              {exercise.gifUrl || exercise.image ? (
+                <img
+                  src={exercise.gifUrl || exercise.image}
+                  alt={`Demostración de ${exercise.name}`}
+                  className="aspect-video w-full object-cover"
+                />
+              ) : null}
+            </div>
             <div className="flex flex-wrap gap-2 mb-2">
               <Badge variant="amber">{exercise.muscleGroup}</Badge>
               <Badge variant="zinc">{exercise.equipment}</Badge>
