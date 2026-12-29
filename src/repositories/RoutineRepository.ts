@@ -1,7 +1,7 @@
 /**
  * RoutineRepository - Manages workout routines with system defaults seed
  */
-import { DEFAULT_ROUTINES } from '../data/defaultRoutines';
+import { DEFAULT_ROUTINES, LEGACY_ROUTINE_EXERCISE_ID_MAP } from '../data/defaultRoutines';
 import { dbAdapter } from '../storage/dbAdapter';
 import { Routine } from '../types/routine';
 
@@ -15,7 +15,28 @@ export class RoutineRepository {
       }
       return DEFAULT_ROUTINES;
     }
-    return userRoutines;
+
+    // Migrate any previously seeded routines that still hold legacy slug IDs
+    const migrated: Routine[] = [];
+    for (const routine of userRoutines) {
+      let changed = false;
+      const exercises = routine.exercises.map((re) => {
+        const mapped = LEGACY_ROUTINE_EXERCISE_ID_MAP[re.exerciseId];
+        if (mapped) {
+          changed = true;
+          return { ...re, exerciseId: mapped };
+        }
+        return re;
+      });
+      if (changed) {
+        const updated = { ...routine, exercises, updatedAt: new Date().toISOString() };
+        await dbAdapter.put('routines', updated);
+        migrated.push(updated);
+      } else {
+        migrated.push(routine);
+      }
+    }
+    return migrated;
   }
 
   static async getById(id: string): Promise<Routine | null> {

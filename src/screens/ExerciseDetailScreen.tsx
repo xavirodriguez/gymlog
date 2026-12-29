@@ -1,9 +1,10 @@
 /**
  * Exercise Detail Screen - Technique Instructions & PR Analytics
  */
-import { ArrowLeft, Dumbbell, Flame, History, Plus, Star } from 'lucide-react';
+import { ArrowLeft, Dumbbell, Flame, Pause, Play, Plus, Star } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { Badge } from '../components/common/Badge';
+import { ExerciseMedia } from '../components/exercises/ExerciseMedia';
 import { ExerciseMuscleDiagram } from '../components/exercises/ExerciseMuscleDiagram';
 import { StatisticsService } from '../domain/statistics/statisticsService';
 import { FavoriteRepository } from '../repositories/FavoriteRepository';
@@ -25,6 +26,7 @@ export const ExerciseDetailScreen: React.FC<ExerciseDetailScreenProps> = ({
 }) => {
   const [isFavorite, setIsFavorite] = useState<boolean>(false);
   const [stats, setStats] = useState<ExerciseStats | null>(null);
+  const [isAnimated, setIsAnimated] = useState<boolean>(true);
 
   useEffect(() => {
     FavoriteRepository.isFavorite(exercise.id).then(setIsFavorite);
@@ -64,14 +66,23 @@ export const ExerciseDetailScreen: React.FC<ExerciseDetailScreenProps> = ({
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="md:col-span-2 space-y-4">
           <div>
-            <div className="mb-5 overflow-hidden rounded-2xl border border-white/10 bg-black/30">
-              {exercise.gifUrl || exercise.image ? (
-                <img
-                  src={exercise.gifUrl || exercise.image}
-                  alt={`Demostración de ${exercise.name}`}
-                  className="aspect-video w-full object-cover"
-                />
-              ) : null}
+            <div className="relative mb-5 overflow-hidden rounded-2xl border border-white/10 bg-white">
+              <ExerciseMedia
+                exercise={exercise}
+                mode={isAnimated ? 'animation' : 'thumbnail'}
+                className="aspect-square max-h-80 w-full"
+                imgClassName="p-3"
+              />
+              {exercise.gifUrl && exercise.image && (
+                <button
+                  type="button"
+                  onClick={() => setIsAnimated((prev) => !prev)}
+                  className="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-black/80 text-white text-[10px] font-bold uppercase tracking-wider flex items-center space-x-1.5 border border-white/20 hover:bg-black transition cursor-pointer"
+                >
+                  {isAnimated ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                  <span>{isAnimated ? 'Pausar GIF' : 'Ver GIF'}</span>
+                </button>
+              )}
             </div>
             <div className="flex flex-wrap gap-2 mb-2">
               <Badge variant="amber">{exercise.muscleGroup}</Badge>

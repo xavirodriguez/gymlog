@@ -1,8 +1,10 @@
 /**
  * Exercise Filter Modal Component
+ * Filter options are derived directly from EXERCISES_DATASET so every filter matches real records.
  */
 import { Search, SlidersHorizontal, Star, X } from 'lucide-react';
 import React from 'react';
+import { EXERCISES_DATASET } from '../../data/exercisesData';
 import { EquipmentType, ExerciseCategory, ExerciseFilter, MuscleGroup } from '../../types/exercise';
 
 interface ExerciseFilterModalProps {
@@ -12,6 +14,21 @@ interface ExerciseFilterModalProps {
   onClose: () => void;
 }
 
+const MUSCLE_GROUPS: (MuscleGroup | 'All')[] = [
+  'All',
+  ...Array.from(new Set(EXERCISES_DATASET.map((e) => e.muscleGroup))).sort()
+];
+
+const EQUIPMENT_TYPES: (EquipmentType | 'All')[] = [
+  'All',
+  ...Array.from(new Set(EXERCISES_DATASET.map((e) => e.equipment))).sort()
+];
+
+const CATEGORIES: (ExerciseCategory | 'All')[] = [
+  'All',
+  ...Array.from(new Set(EXERCISES_DATASET.map((e) => e.category))).sort()
+];
+
 export const ExerciseFilterModal: React.FC<ExerciseFilterModalProps> = ({
   filter,
   setFilter,
@@ -19,43 +36,6 @@ export const ExerciseFilterModal: React.FC<ExerciseFilterModalProps> = ({
   onClose
 }) => {
   if (!isOpen) return null;
-
-  const muscleGroups: (MuscleGroup | 'All')[] = [
-    'All',
-    'Chest',
-    'Back',
-    'Shoulders',
-    'Biceps',
-    'Triceps',
-    'Quadriceps',
-    'Hamstrings',
-    'Glutes',
-    'Calves',
-    'Abs',
-    'Forearms',
-    'Traps',
-    'Lats'
-  ];
-
-  const equipmentTypes: (EquipmentType | 'All')[] = [
-    'All',
-    'Barbell',
-    'Dumbbell',
-    'Cable',
-    'Machine',
-    'Bodyweight',
-    'EZ Bar',
-    'Kettlebell',
-    'Smith Machine'
-  ];
-
-  const categories: (ExerciseCategory | 'All')[] = [
-    'All',
-    'Hypertrophy',
-    'Strength',
-    'Calisthenics',
-    'Cardio'
-  ];
 
   const resetFilters = () => {
     setFilter({
@@ -83,7 +63,7 @@ export const ExerciseFilterModal: React.FC<ExerciseFilterModalProps> = ({
         {/* Search Bar */}
         <div>
           <label className="text-[10px] font-bold uppercase tracking-widest text-white/40 block mb-2">
-            Buscar por Nombre / Técnica
+            Buscar por Nombre / Músculo / Equipo
           </label>
           <div className="relative">
             <Search className="w-5 h-5 absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40" />
@@ -91,7 +71,7 @@ export const ExerciseFilterModal: React.FC<ExerciseFilterModalProps> = ({
               type="text"
               value={filter.searchQuery || ''}
               onChange={(e) => setFilter((prev) => ({ ...prev, searchQuery: e.target.value }))}
-              placeholder="Ej. Press Banca, Sentadilla, Dominadas..."
+              placeholder="Ej. bench press, squat, barbell..."
               className="w-full pl-11 pr-4 py-3 bg-black border border-white/20 rounded-xl text-white text-xs placeholder-white/40 focus:outline-none focus:border-emerald-500"
             />
           </div>
@@ -116,13 +96,35 @@ export const ExerciseFilterModal: React.FC<ExerciseFilterModalProps> = ({
           </button>
         </div>
 
+        {/* Category Filter */}
+        <div>
+          <label className="text-[10px] font-bold uppercase tracking-widest text-white/40 block mb-2">
+            Categoría / Zona
+          </label>
+          <div className="flex flex-wrap gap-2">
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setFilter((prev) => ({ ...prev, category: cat }))}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition cursor-pointer ${
+                  filter.category === cat
+                    ? 'bg-emerald-500 text-black font-black'
+                    : 'bg-white/5 text-white/60 hover:text-white border border-white/5'
+                }`}
+              >
+                {cat === 'All' ? 'Todas' : cat}
+              </button>
+            ))}
+          </div>
+        </div>
+
         {/* Muscle Group Filter */}
         <div>
           <label className="text-[10px] font-bold uppercase tracking-widest text-white/40 block mb-2">
             Grupo Muscular
           </label>
           <div className="flex flex-wrap gap-2">
-            {muscleGroups.map((mg) => (
+            {MUSCLE_GROUPS.map((mg) => (
               <button
                 key={mg}
                 onClick={() => setFilter((prev) => ({ ...prev, muscleGroup: mg }))}
@@ -144,7 +146,7 @@ export const ExerciseFilterModal: React.FC<ExerciseFilterModalProps> = ({
             Equipamiento
           </label>
           <div className="flex flex-wrap gap-2">
-            {equipmentTypes.map((eq) => (
+            {EQUIPMENT_TYPES.map((eq) => (
               <button
                 key={eq}
                 onClick={() => setFilter((prev) => ({ ...prev, equipment: eq }))}

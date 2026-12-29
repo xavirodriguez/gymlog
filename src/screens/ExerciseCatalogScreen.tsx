@@ -1,12 +1,14 @@
 /**
  * Exercise Catalog Screen Component - Searchable & Filterable Catalog
  */
-import { Filter, Search, Star } from 'lucide-react';
-import React, { useState } from 'react';
+import { Filter, Search } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
 import { ExerciseCard } from '../components/exercises/ExerciseCard';
 import { ExerciseFilterModal } from '../components/exercises/ExerciseFilterModal';
 import { useExercises } from '../hooks/useExercises';
 import { Exercise } from '../types/exercise';
+
+const PAGE_SIZE = 24;
 
 interface ExerciseCatalogScreenProps {
   onSelectExercise: (exercise: Exercise) => void;
@@ -17,6 +19,14 @@ export const ExerciseCatalogScreen: React.FC<ExerciseCatalogScreenProps> = ({
 }) => {
   const { exercises, favoriteIds, filter, setFilter, toggleFavorite, loading } = useExercises();
   const [isFilterModalOpen, setIsFilterModalOpen] = useState<boolean>(false);
+  const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
+
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [filter]);
+
+  const visibleExercises = exercises.slice(0, visibleCount);
+  const hasMore = visibleCount < exercises.length;
 
   return (
     <div className="space-y-6 pb-20 md:pb-8">
@@ -75,20 +85,37 @@ export const ExerciseCatalogScreen: React.FC<ExerciseCatalogScreenProps> = ({
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {exercises.map((exercise) => (
-            <ExerciseCard
-              key={exercise.id}
-              exercise={exercise}
-              isFavorite={favoriteIds.includes(exercise.id)}
-              onToggleFavorite={(id, e) => {
-                e.stopPropagation();
-                toggleFavorite(id);
-              }}
-              onClick={onSelectExercise}
-            />
-          ))}
-        </div>
+        <>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {visibleExercises.map((exercise) => (
+              <ExerciseCard
+                key={exercise.id}
+                exercise={exercise}
+                isFavorite={favoriteIds.includes(exercise.id)}
+                onToggleFavorite={(id, e) => {
+                  e.stopPropagation();
+                  toggleFavorite(id);
+                }}
+                onClick={onSelectExercise}
+              />
+            ))}
+          </div>
+
+          {hasMore && (
+            <div className="flex flex-col items-center space-y-2 pt-4">
+              <p className="text-[11px] text-white/40 font-mono">
+                Mostrando {visibleExercises.length} de {exercises.length} ejercicios
+              </p>
+              <button
+                type="button"
+                onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+                className="px-6 py-3 bg-[#121212] hover:bg-white/5 text-emerald-400 border border-emerald-500/30 font-black uppercase text-xs tracking-wider rounded-xl transition cursor-pointer"
+              >
+                Cargar más ejercicios ({Math.min(PAGE_SIZE, exercises.length - visibleCount)})
+              </button>
+            </div>
+          )}
+        </>
       )}
 
       {/* Filter Modal */}

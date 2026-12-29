@@ -38,15 +38,18 @@ export class ExerciseRepository {
     }
 
     if (filter.muscleGroup && filter.muscleGroup !== 'All') {
-      exercises = exercises.filter((e) => e.muscleGroup === filter.muscleGroup);
+      const targetMuscle = filter.muscleGroup.toLowerCase();
+      exercises = exercises.filter((e) => e.muscleGroup.toLowerCase() === targetMuscle);
     }
 
     if (filter.equipment && filter.equipment !== 'All') {
-      exercises = exercises.filter((e) => e.equipment === filter.equipment);
+      const targetEq = filter.equipment.toLowerCase();
+      exercises = exercises.filter((e) => e.equipment.toLowerCase() === targetEq);
     }
 
     if (filter.category && filter.category !== 'All') {
-      exercises = exercises.filter((e) => e.category === filter.category);
+      const targetCat = filter.category.toLowerCase();
+      exercises = exercises.filter((e) => e.category.toLowerCase() === targetCat);
     }
 
     return exercises;

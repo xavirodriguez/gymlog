@@ -55,7 +55,12 @@ export default function App() {
     <RoutinesScreen allExercises={allExercises} onStartWorkout={startRoutine} />
   ) : currentTab === 'exercises' ? (
     selectedExercise ? (
-      <ExerciseDetailScreen exercise={selectedExercise} onBack={() => setSelectedExercise(null)} />
+      <ExerciseDetailScreen
+        exercise={selectedExercise}
+        onBack={() => setSelectedExercise(null)}
+        onAddToWorkout={workout.addExerciseToActiveWorkout}
+        hasActiveWorkout={Boolean(workout.activeWorkout)}
+      />
     ) : (
       <ExerciseCatalogScreen onSelectExercise={setSelectedExercise} />
     )

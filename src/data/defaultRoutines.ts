@@ -1,7 +1,24 @@
 /**
- * Default Starter Routines for Beginners, Intermediates, and Advanced Lifters
+ * Default Starter Routines mapped to valid hasaneyldrm/exercises-dataset IDs
  */
 import { Routine } from '../types/routine';
+
+export const LEGACY_ROUTINE_EXERCISE_ID_MAP: Record<string, string> = {
+  chest_bench_press_barbell: '0025',
+  chest_incline_dumbbell_press: '0314',
+  shoulders_overhead_press_barbell: '0091',
+  shoulders_dumbbell_lateral_raise: '0334',
+  triceps_rope_pushdown_cable: '0200',
+  back_deadlift_barbell: '0032',
+  back_lat_pulldown_wide: '2330',
+  back_chest_supported_dumbbell_row: '0327',
+  shoulders_face_pull_cable: '0203',
+  biceps_incline_dumbbell_curl: '0318',
+  legs_back_squat_barbell: '0043',
+  legs_romanian_deadlift_barbell: '0085',
+  legs_leg_press_machine: '0739',
+  legs_standing_calf_raise: '1372'
+};
 
 export const DEFAULT_ROUTINES: Routine[] = [
   {
@@ -15,7 +32,7 @@ export const DEFAULT_ROUTINES: Routine[] = [
     exercises: [
       {
         id: 're_ppl_p1',
-        exerciseId: 'chest_bench_press_barbell',
+        exerciseId: '0025',
         order: 1,
         sets: 3,
         minReps: 6,
@@ -26,7 +43,7 @@ export const DEFAULT_ROUTINES: Routine[] = [
       },
       {
         id: 're_ppl_p2',
-        exerciseId: 'chest_incline_dumbbell_press',
+        exerciseId: '0314',
         order: 2,
         sets: 3,
         minReps: 8,
@@ -36,7 +53,7 @@ export const DEFAULT_ROUTINES: Routine[] = [
       },
       {
         id: 're_ppl_p3',
-        exerciseId: 'shoulders_overhead_press_barbell',
+        exerciseId: '0091',
         order: 3,
         sets: 3,
         minReps: 8,
@@ -46,7 +63,7 @@ export const DEFAULT_ROUTINES: Routine[] = [
       },
       {
         id: 're_ppl_p4',
-        exerciseId: 'shoulders_dumbbell_lateral_raise',
+        exerciseId: '0334',
         order: 4,
         sets: 4,
         minReps: 12,
@@ -56,7 +73,7 @@ export const DEFAULT_ROUTINES: Routine[] = [
       },
       {
         id: 're_ppl_p5',
-        exerciseId: 'triceps_rope_pushdown_cable',
+        exerciseId: '0200',
         order: 5,
         sets: 3,
         minReps: 10,
@@ -77,7 +94,7 @@ export const DEFAULT_ROUTINES: Routine[] = [
     exercises: [
       {
         id: 're_ppl_pl1',
-        exerciseId: 'back_deadlift_barbell',
+        exerciseId: '0032',
         order: 1,
         sets: 3,
         minReps: 5,
@@ -88,7 +105,7 @@ export const DEFAULT_ROUTINES: Routine[] = [
       },
       {
         id: 're_ppl_pl2',
-        exerciseId: 'back_lat_pulldown_wide',
+        exerciseId: '2330',
         order: 2,
         sets: 3,
         minReps: 8,
@@ -98,7 +115,7 @@ export const DEFAULT_ROUTINES: Routine[] = [
       },
       {
         id: 're_ppl_pl3',
-        exerciseId: 'back_chest_supported_dumbbell_row',
+        exerciseId: '0327',
         order: 3,
         sets: 3,
         minReps: 10,
@@ -108,7 +125,7 @@ export const DEFAULT_ROUTINES: Routine[] = [
       },
       {
         id: 're_ppl_pl4',
-        exerciseId: 'shoulders_face_pull_cable',
+        exerciseId: '0203',
         order: 4,
         sets: 3,
         minReps: 15,
@@ -118,7 +135,7 @@ export const DEFAULT_ROUTINES: Routine[] = [
       },
       {
         id: 're_ppl_pl5',
-        exerciseId: 'biceps_incline_dumbbell_curl',
+        exerciseId: '0318',
         order: 5,
         sets: 3,
         minReps: 10,
@@ -139,7 +156,7 @@ export const DEFAULT_ROUTINES: Routine[] = [
     exercises: [
       {
         id: 're_ppl_l1',
-        exerciseId: 'legs_back_squat_barbell',
+        exerciseId: '0043',
         order: 1,
         sets: 4,
         minReps: 6,
@@ -149,7 +166,7 @@ export const DEFAULT_ROUTINES: Routine[] = [
       },
       {
         id: 're_ppl_l2',
-        exerciseId: 'legs_romanian_deadlift_barbell',
+        exerciseId: '0085',
         order: 2,
         sets: 3,
         minReps: 8,
@@ -159,7 +176,7 @@ export const DEFAULT_ROUTINES: Routine[] = [
       },
       {
         id: 're_ppl_l3',
-        exerciseId: 'legs_leg_press_machine',
+        exerciseId: '0739',
         order: 3,
         sets: 3,
         minReps: 10,
@@ -169,7 +186,7 @@ export const DEFAULT_ROUTINES: Routine[] = [
       },
       {
         id: 're_ppl_l4',
-        exerciseId: 'legs_standing_calf_raise',
+        exerciseId: '1372',
         order: 4,
         sets: 4,
         minReps: 12,

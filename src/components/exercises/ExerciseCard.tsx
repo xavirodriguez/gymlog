@@ -5,6 +5,7 @@ import { Dumbbell, Star } from 'lucide-react';
 import React from 'react';
 import { Exercise } from '../../types/exercise';
 import { Badge } from '../common/Badge';
+import { ExerciseMedia } from './ExerciseMedia';
 
 interface ExerciseCardProps {
   exercise: Exercise;
@@ -25,19 +26,13 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
       className="bg-[#121212] border border-white/10 hover:border-emerald-500/50 rounded-2xl p-4 flex flex-col justify-between transition-all duration-200 hover:scale-[1.01] shadow-xl cursor-pointer group"
     >
       <div>
-        <div className="relative mb-4 aspect-video overflow-hidden rounded-xl bg-black/40 border border-white/10">
-          {exercise.gifUrl || exercise.image ? (
-            <img
-              src={exercise.gifUrl || exercise.image}
-              alt={`Demostración de ${exercise.name}`}
-              loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-            />
-          ) : (
-            <div className="flex h-full items-center justify-center text-white/30">
-              <Dumbbell className="h-10 w-10" aria-hidden="true" />
-            </div>
-          )}
+        <div className="relative mb-4 aspect-square max-h-52 w-full overflow-hidden rounded-xl border border-white/10">
+          <ExerciseMedia
+            exercise={exercise}
+            mode="thumbnail"
+            className="h-full w-full"
+            imgClassName="p-2 transition-transform duration-300 group-hover:scale-105"
+          />
         </div>
         {/* Top Header Row */}
         <div className="flex items-start justify-between gap-2 mb-2">
