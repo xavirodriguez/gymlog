@@ -66,21 +66,21 @@ export const ExerciseDetailScreen: React.FC<ExerciseDetailScreenProps> = ({
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="md:col-span-2 space-y-4">
           <div>
-            <div className="relative mb-5 overflow-hidden rounded-2xl border border-white/10 bg-white">
+            <div className="relative mb-5 overflow-hidden rounded-2xl border border-white/10 bg-[#141418] p-3 flex justify-center">
               <ExerciseMedia
                 exercise={exercise}
                 mode={isAnimated ? 'animation' : 'thumbnail'}
-                className="aspect-square max-h-80 w-full"
-                imgClassName="p-3"
+                className="aspect-square w-full max-w-[288px] rounded-xl border border-white/5"
+                imgClassName="p-2"
               />
               {exercise.gifUrl && exercise.image && (
                 <button
                   type="button"
                   onClick={() => setIsAnimated((prev) => !prev)}
-                  className="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-black/80 text-white text-[10px] font-bold uppercase tracking-wider flex items-center space-x-1.5 border border-white/20 hover:bg-black transition cursor-pointer"
+                  className="absolute bottom-4 right-4 px-3 py-1.5 rounded-xl bg-black/75 text-white text-[10px] font-bold uppercase tracking-wider flex items-center space-x-1.5 border border-white/15 hover:bg-black transition cursor-pointer backdrop-blur-sm"
                 >
                   {isAnimated ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-                  <span>{isAnimated ? 'Pausar GIF' : 'Ver GIF'}</span>
+                  <span>{isAnimated ? 'Pausar' : 'Animar'}</span>
                 </button>
               )}
             </div>

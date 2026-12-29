@@ -4,12 +4,13 @@ Aplicación offline-first para registrar entrenamientos, crear rutinas y consult
 
 ## Dataset y medios locales
 
-El catálogo inicial y sus medios locales provienen de [`hasaneyldrm/exercises-dataset`](https://github.com/hasaneyldrm/exercises-dataset). Las 1 324 imágenes (`.jpg`) y 1 324 animaciones (`.gif`) se incluyen en `public/exercises/` con rutas relativas (`exercises/images/...` y `exercises/videos/...`) para que funcionen sin conexión tanto en navegador (PWA/Service Worker) como empaquetadas en un APK con Capacitor. Se utilizan conforme a la licencia de uso libre para fines no comerciales indicada por el dataset; cualquier distribución comercial requiere revisar y respetar sus condiciones.
+El catálogo inicial y sus medios locales provienen de [`hasaneyldrm/exercises-dataset`](https://github.com/hasaneyldrm/exercises-dataset). Las 1 324 miniaturas estáticas y 1 324 animaciones se almacenan en `public/exercises/` en formato **WebP con transparencia real (288×288)** —generadas a partir de los `.jpg`/`.gif` originales mediante eliminación de fondo blanco exterior, recorte uniforme y reescalado Lanczos— para integrarse de forma limpia sobre el tema oscuro y funcionar 100% sin conexión. Se utilizan conforme a la licencia de uso libre para fines no comerciales indicada por el dataset; cualquier distribución comercial requiere revisar y respetar sus condiciones.
 
-Para regenerar o comprobar la copia local:
+Para regenerar, optimizar o comprobar la copia local:
 
 ```bash
 pnpm sync:media
+pnpm optimize:media
 pnpm verify:media
 ```
 

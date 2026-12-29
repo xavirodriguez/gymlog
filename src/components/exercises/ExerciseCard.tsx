@@ -26,12 +26,12 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
       className="bg-[#121212] border border-white/10 hover:border-emerald-500/50 rounded-2xl p-4 flex flex-col justify-between transition-all duration-200 hover:scale-[1.01] shadow-xl cursor-pointer group"
     >
       <div>
-        <div className="relative mb-4 aspect-square max-h-52 w-full overflow-hidden rounded-xl border border-white/10">
+        <div className="relative mb-4 aspect-square max-h-48 w-full overflow-hidden rounded-xl border border-white/10 ring-1 ring-inset ring-white/5">
           <ExerciseMedia
             exercise={exercise}
             mode="thumbnail"
             className="h-full w-full"
-            imgClassName="p-2 transition-transform duration-300 group-hover:scale-105"
+            imgClassName="p-3 transition-transform duration-300 group-hover:scale-105"
           />
         </div>
         {/* Top Header Row */}

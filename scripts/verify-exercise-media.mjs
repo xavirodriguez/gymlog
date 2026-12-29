@@ -24,7 +24,12 @@ function isValidMediaFile(filePath, expectedKind) {
   const size = statSync(filePath).size;
   if (size === 0) return 'empty';
   const { buf, bytes } = readMagic(filePath);
-  if (bytes < 6) return 'truncated';
+  if (bytes < 12) return 'truncated';
+  if (filePath.endsWith('.webp')) {
+    const riff = buf.subarray(0, 4).toString('ascii') === 'RIFF';
+    const webp = buf.subarray(8, 12).toString('ascii') === 'WEBP';
+    return riff && webp ? null : 'invalid-webp';
+  }
   if (expectedKind === 'image') {
     return buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff ? null : 'invalid-jpeg';
   }
